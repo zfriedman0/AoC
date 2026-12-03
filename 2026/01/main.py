@@ -3,8 +3,8 @@ from collections import Counter
 ### PART 1 ###
 # Find the three most common numbers from the input file and multiply them together
 cnt = Counter()
-for num in open("./input"):
-    cnt[int(num)] += 1
+with open("input") as f:
+    cnt = Counter(int(line) for line in f)
 
 most_commons = cnt.most_common(3)
 
